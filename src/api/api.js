@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://172.23.51.164:5000/';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://10.232.58.23:5000';
 
 const api = axios.create({
-  baseURL: BASE_URL,
+  baseURL: BASE_URL.replace(/\/$/, ''),
   headers: { 'Content-Type': 'application/json' },
 });
 

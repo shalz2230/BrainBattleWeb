@@ -14,6 +14,11 @@ export default function ForgotPassword() {
       showToast('Enter email', 'error');
       return;
     }
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email.trim())) {
+      showToast('Invalid Password Must Contain More Than 6 Characters', 'error');
+      return;
+    }
     setLoading(true);
     try {
       const res = await forgotApi(email.trim());
@@ -44,16 +49,16 @@ export default function ForgotPassword() {
         <div className="shape shape-4">🔢</div>
         <div className="shape shape-5">🎮</div>
       </div>
-      
+
       <div className="auth-scroll fade-in gamified-wrapper">
         <div className="gamified-login-card">
           <div className="gamified-card-border"></div>
-          
+
           <div className="logo-container">
             <img src="/logo-removebg-preview.png" alt="Brain Battle" className="auth-logo animated-logo" />
             <div className="logo-glow"></div>
           </div>
-          
+
           <h1 className="auth-title glitch-text" data-text="Forgot Password">Forgot Password</h1>
           <p className="auth-subtitle typing-effect">Enter your email to reset password</p>
 
